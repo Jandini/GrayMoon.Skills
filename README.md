@@ -1,8 +1,8 @@
 # GrayMoon.Skills
 
-Official portable Agent Skills and plugin distribution for [GrayMoon](https://graymoon.io), the multi-repository development workspace.
+Official Agent Skills and plugin package for [GrayMoon](https://graymoon.io), the multi-repository development workspace.
 
-The seven skills come from the **GrayMoon `main` branch, AgentSkillBundle version 17**. They teach AI agents when and how to call the GrayMoon MCP tools; the skills themselves do not perform Git operations, authenticate, or grant permissions.
+This repository is the canonical source of GrayMoon's agent skills. They teach AI agents when and how to call the GrayMoon MCP tools. The skills themselves do not run Git, authenticate or grant permissions: GrayMoon enforces every operation through its MCP access controls, whatever a skill says.
 
 ## Skills
 
@@ -18,43 +18,64 @@ The seven skills come from the **GrayMoon `main` branch, AgentSkillBundle versio
 
 ## Installation
 
-### Portable Agent Plugins clients
+### With GrayMoon Desktop (recommended)
 
-Install this repository as an Agent Plugin from its Git URL or GitHub listing using **your client's supported plugin installation workflow**. The root `plugin.json` follows the [Agent Plugins specification](https://agent-plugins.org/specification); the skills use the [Agent Skills specification](https://agentskills.io/specification).
+GrayMoon Desktop ships a pinned, verified copy of this package and installs the skills for you, at user level, so every Workspace and Feature on the computer has them: **Settings > AI agents > GrayMoon skills**. It needs no Git, Node.js, Python or package manager, verifies every file against `graymoon-package.json` before it installs, and updates the skills when GrayMoon Desktop itself updates.
 
-### Claude Code
+| Folder | Read by |
+|---|---|
+| `~/.claude/skills` | Claude Code |
+| `~/.agents/skills` | Codex, Cursor, GitHub Copilot (VS Code and CLI), Gemini CLI |
+
+### Manually
+
+Copy the folders under `skills/` into one of the folders above. Or install the plugin with your client's own plugin manager; for example in Claude Code:
 
 ```bash
 claude plugin marketplace add Jandini/GrayMoon.Skills
 claude plugin install graymoon@graymoon-skills
 ```
 
-The Claude-specific metadata is in `.claude-plugin/`; the seven skill files are shared with all compatible clients. There is no bundled MCP server configuration, so the plugin will not create a second MCP server entry or change existing tool namespaces.
+A plugin's skills are namespaced (`graymoon:graymoon-workspace`), so a client can list them twice next to the skills older GrayMoon releases put in Workspace repositories (`.claude/skills`, `.agents/skills`). GrayMoon Desktop installs plain user-level skills for that reason: a personal skill overrides a project skill of the same name.
 
-### Other Agent Skills clients
+## Package format
 
-Install the `skills/` directory using the agent's supported skill manager or a direct local copy. For example, a user with Node.js may choose `npx skills add Jandini/GrayMoon.Skills -g`, but **Node.js is not required to run these skills**.
+| File | Purpose |
+|---|---|
+| `plugin.json` | [Agent Plugins](https://agent-plugins.org) 1.0 manifest (read by Codex, Cursor, VS Code and GitHub Copilot) |
+| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin and marketplace |
+| `skills/<name>/SKILL.md` | [Agent Skills](https://agentskills.io/specification), one folder per skill |
+| `graymoon-package.json` | GrayMoon's package manifest: `version`, `mcpContract` and the SHA-256 of every distributed file |
 
-## Required: connect GrayMoon MCP separately
+There is no MCP configuration, hook or executable in the package. GrayMoon Desktop installs only `skills/**/*.md` and refuses a package with any other content under `skills/`.
 
-Install and enable GrayMoon Desktop, configure the workspace's existing MCP integration in GrayMoon, and authorize the agent. A standalone installation of this skills plugin does **not** configure credentials or make the local server accessible. GrayMoon Desktop currently exposes its MCP endpoint on the local loopback interface; cloud-hosted agents cannot reach that address without an independently authorized connection.
+All files are LF only (`.gitattributes`), because the hashes are of the exact bytes.
 
-An agent should discover its current context with `gm_workspace_status` using its working directory. Do not direct operations at another workspace. Respect read-only repositories, holds and approval prompts; never use other Git/MCP tools to bypass GrayMoon refusals. Commit, push and merge only within the scope approved by the user.
+## Versions and compatibility
 
-## Updating and compatibility
+- `version` is the package's own SemVer, the same in `plugin.json`, `.claude-plugin/plugin.json`, the marketplace entry and `graymoon-package.json`.
+- `mcpContract` names the GrayMoon MCP tool contract the skills are written for. GrayMoon installs only a package with its own contract number. Raise it when a skill starts to depend on a tool, parameter or result that an older GrayMoon does not have; a text-only change keeps it.
+- GrayMoon pins one commit of this repository (`src/GrayMoon.App/Resources/AgentPlugin/source.json` in GrayMoon) and never downloads a newer package on its own.
 
-Skills here are a **versioned snapshot**, not dynamically loaded from GrayMoon Desktop. Compare their documented source bundle and tool names against the installed GrayMoon release before upgrading. The source of truth for tool execution and authorization remains GrayMoon MCP. The plugin uses independent SemVer; its first plugin release is `0.1.0`.
+## Connect GrayMoon MCP separately
 
-The current GrayMoon Desktop still installs workspace-local skill projections. If both this plugin and legacy project skills are installed, a client may surface duplicates. Migration and automated updates in the GrayMoon application are a **separate application change** and are not included here.
+The skills need the GrayMoon MCP server: turn on **Let AI agents use GrayMoon** for the Workspace in GrayMoon and create a token for the client in Settings. A standalone install of this package does **not** configure credentials or reach the local server. GrayMoon Desktop serves MCP on the loopback interface only.
 
-## Development and verification
+## Development
 
-Run `python3 scripts/validate.py` (Python is a development-only tool, not a plugin runtime dependency). It checks the manifests, exact skill inventory and frontmatter, and the pinned GrayMoon source paths in `source-lock.json`. Optionally run `claude plugin validate .` if Claude Code is installed. The validator does not test actual client installation or a running GrayMoon MCP instance.
+```powershell
+dotnet run scripts/validate.cs             # check manifests, skills and graymoon-package.json
+dotnet run scripts/validate.cs -- --write  # after editing a file: rewrite the hashes, then check
+```
+
+`validate.cs` is a .NET 10 file-based app; the `Validate` workflow runs it on every push. It checks the manifests against the Agent Plugins and Agent Skills rules and the hashes of every file. It does not test a client installation or a running GrayMoon.
+
+To ship a change in GrayMoon: commit here, then run `dev/Sync-AgentPlugin.ps1 -Ref <commit or tag>` in the GrayMoon repository, which copies the package from that commit and records it.
 
 ## Security
 
-Only instructions and metadata are distributed; no MCP bearer tokens, user workspace manifests, environment secrets or arbitrary executable hooks are included. Authentication, approvals and destructive action safety are enforced by GrayMoon itself, not by skill text.
+Only instructions and metadata are distributed; no MCP bearer tokens, workspace manifests, environment secrets, hooks or executables. Authentication, approvals and destructive action safety are enforced by GrayMoon itself, not by skill text.
 
 ## License
 
-Consult the main [GrayMoon repository](https://github.com/Jandini/GrayMoon) for project licensing. This package does not assert a separate licence for copied skill content.
+Consult the main [GrayMoon repository](https://github.com/Jandini/GrayMoon) for project licensing. This package does not assert a separate licence for its skill content.
