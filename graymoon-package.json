@@ -1,20 +1,20 @@
 {
   "schema": 1,
   "name": "graymoon",
-  "version": "0.2.1",
+  "version": "0.1.0",
   "mcpContract": 1,
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "654bb5fe9951e5fa122da07ff2c27430a86692b595915e50a5f03170591e56f0"
+      "sha256": "ff69ec52adac5d9433cf28c506328c6ad760e05a64c0949bf2d1354eea6a87c5"
     },
     {
       "path": ".claude-plugin/plugin.json",
-      "sha256": "f618eefd484fbb53c2817be087cf57e5835003ef48dae22362d77285fb20d38a"
+      "sha256": "dbd3cf143b2b5c0e13898593d5894800a0eb8b2336ca558f66b668974b21e2aa"
     },
     {
       "path": "plugin.json",
-      "sha256": "3cfd7d169fa1ec823385a51c8fe7c2031b4db1ca71e12e99cd55190fbc25123f"
+      "sha256": "3603e395715a1a7aca2f73f0784144f297dc947428e5d39ec5cd3e2280dd41e5"
     },
     {
       "path": "skills/graymoon-changes/SKILL.md",
