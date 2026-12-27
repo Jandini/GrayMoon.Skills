@@ -6,7 +6,7 @@ metadata:
 ---
 # Operations and recovery
 
-Every change returns a receipt with an `operationId`, an outcome and a `nextAction`.
+Every change returns a receipt with an `operationId`, an outcome and a `nextAction`. Only a commit that fully succeeded answers with one line (`Committed. ...`): it is finished, and there is nothing to follow.
 
 - Still running: `gm_operation` with the `operationId` and `waitMs` waits for it. The operation continues when your request is dropped; ask for its status, do not start it again. `gm_operation` without an id lists yours.
 - `Partial`: `targets: problems` lists what failed or was left. Repeat only those. What was pushed stays pushed: after a partial Update and Push never run the same call again; push what is left with `gm_publish` and `mode: push`, or ask the user.
