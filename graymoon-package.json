@@ -18,11 +18,11 @@
     },
     {
       "path": "skills/graymoon-changes/SKILL.md",
-      "sha256": "bab700debaef80d8b00b0593ef5249666013124a3ea69699fbc08a48816c77d8"
+      "sha256": "8a5c909e83ed003f8f7378ea8f11ea7e195e5a77be00ad0b985a7e96175a128f"
     },
     {
       "path": "skills/graymoon-ci/SKILL.md",
-      "sha256": "d8e7404846060c9daa47ab0186e411733dbca4fe5e7054496c16b0175b88d12e"
+      "sha256": "d5ff1dd0a54bf712c5464c7d0e666aa6227df9ab4ef0471f3c977adef0282449"
     },
     {
       "path": "skills/graymoon-feature/SKILL.md",
@@ -34,11 +34,11 @@
     },
     {
       "path": "skills/graymoon-operation-recovery/SKILL.md",
-      "sha256": "1d365c9b40bfbd85f82ce6f68d8f592425f192231467d309b9bc2e6c8c2ef44e"
+      "sha256": "cfccc594a8225c777012ddf2a397c33957e7fe47dc93351f93bfe656b614e3c0"
     },
     {
       "path": "skills/graymoon-publish/SKILL.md",
-      "sha256": "9b49d951bced1ec8f366f8099913c827608c2381deeebe989ce49df0270e32b1"
+      "sha256": "4d52bd15ccba8c1c2f07c765f606db6e79e5ed48c2338a294542d1ffa8458fd5"
     },
     {
       "path": "skills/graymoon-workspace/SKILL.md",
