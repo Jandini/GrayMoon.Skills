@@ -15,7 +15,7 @@ The plugin needs this connection and does not set it up. What an AI tool may do 
 
 ## Install
 
-Pick your AI tool, run the commands in a terminal, and start a new session.
+Pick your AI tool, run the commands in a terminal, and start a new session. You get the latest release, the state of `main`.
 
 ### Claude Code
 
@@ -46,6 +46,10 @@ In PowerShell or Git Bash, then restart Cursor:
 ```bash
 git clone https://github.com/Jandini/GrayMoon.Skills "$HOME/.cursor/plugins/local/graymoon"
 ```
+
+### A fixed release
+
+In Claude Code, add the version to the first command to stay on one of the [releases](#releases): `claude plugin marketplace add Jandini/GrayMoon.Skills@0.2.0`. You then get no updates. Most people do not need this.
 
 ### Check it
 
@@ -90,6 +94,13 @@ Just ask in your own words. The AI tool picks the skill.
 | `graymoon-operation-recovery` | Safe handling of an interrupted or partly finished operation |
 
 Want a complete engineering method on top, with specification, reviews and delivery? See [GrayMoon.Engineer](https://github.com/Jandini/GrayMoon.Engineer).
+
+## Releases
+
+| Version | What is new |
+|---|---|
+| 0.2.0 | A plugin of each AI tool, which installs and updates it: Claude Code, Codex, Grok Build and Cursor. Agents commit in Features by themselves where GrayMoon allows it. Says when the plugin and GrayMoon do not fit together |
+| 0.1.0 | First release |
 
 ## Package format
 

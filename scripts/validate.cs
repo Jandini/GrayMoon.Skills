@@ -60,6 +60,9 @@ void Check()
     var version = (string?)portable["version"] ?? "";
     Require(Regex.IsMatch(version, @"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$"), "plugin.json version is not MAJOR.MINOR.PATCH");
     Require((string?)claude["version"] == version, ".claude-plugin/plugin.json version differs from plugin.json");
+    // The list is written before the tag: its first row is this release.
+    var released = Regex.Match(File.ReadAllText(Full("README.md"), Encoding.UTF8).ReplaceLineEndings("\n"), @"^## Releases\n(?:(?!## )[^\n]*\n)*?\|[-|]+\|\n\| (?<version>[^ |]+) \| [^|\n]*\S[^|\n]* \|\n", RegexOptions.Multiline).Groups["version"].Value;
+    Require(released == version, $"README.md: the releases start with {(released.Length > 0 ? released : "no version")}, but plugin.json has {version}");
     var plugins = marketplace["plugins"] as JsonArray;
     Require((string?)marketplace["name"] == "graymoon-skills" && plugins?.Count == 1, "Unexpected marketplace");
     var entry = plugins![0]!;
