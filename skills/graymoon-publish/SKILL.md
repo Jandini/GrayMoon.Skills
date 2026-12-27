@@ -1,8 +1,6 @@
 ---
 name: graymoon-publish
 description: Push GrayMoon repositories in dependency order, update package dependencies between them, prepare a new branch, and open pull requests for many repositories at once. Use when the user asks to push, publish, update dependencies, update and push, prepare a branch or open pull requests, including "push workspace" or "push feature".
-metadata:
-  graymoon-bundle: "18"
 ---
 # Publish, branches and pull requests
 
