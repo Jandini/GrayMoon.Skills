@@ -11,4 +11,4 @@ metadata:
 - **Pull requests:** `gm_pull_request_create` once: GrayMoon picks the repositories and each base, and pushes first. Leave `title` and `body` out: GrayMoon's AI provider writes them. Pass your own only when the user wants that, or on `NoAiProvider`. A repeat skips open ones. `ParentBranchNotPublished`: ask the user to push that branch.
 - `DefaultBranchCommits`: ask the user before `allowDefaultBranch: true`. `Blocked` because a person must continue: tell the user.
 
-A missing permission: ask the user; never use `git push` or gh instead. GrayMoon cannot deploy or undo a push.
+A push you may not make in a Feature, when `elevatable` names push and the user wants the work delivered: `gm_authorization` with `action: request` once per Feature (again only after an approved one expired, or when the user asks for it), tell the user it is on the Agents page in GrayMoon, go on with work that needs no push, then `action: get` with `waitMs`. Any other missing permission: ask the user; never use `git push` or gh instead. GrayMoon cannot deploy or undo a push.

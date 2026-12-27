@@ -13,4 +13,5 @@ Every change returns a receipt with an `operationId`, an outcome and a `nextActi
 - `Unknown` after a push, merge or pull request: the remote may have changed. Read state again (`gm_workspace_refresh`, `gm_workspace_status`) before deciding; never blindly repeat it.
 - Pass the same `idempotencyKey` when you must retry the same call.
 - `cancel: true` asks an operation to stop; wait for its final state. Only when the user wants it stopped.
+- `gm_authorization` that answers `awaiting_approval` is no reason to stop: tell the user once that it is on the Agents page in GrayMoon, and go on with everything that needs no push.
 - `ask_user`, a hold, or an operation a person aborted: stop and tell the user. Do not continue with another tool or with git.

@@ -11,7 +11,7 @@ One call covers many repositories; never loop over them with git status. Tell th
 1. `gm_workspace_status` with `refresh: true` shows which repositories have changes; `view: files` lists the files.
 2. Writing the message for changes you did not make: `view: evidence` (files with line counts); read single diffs only where needed.
 3. `gm_changes_commit` commits every repository with changes in one call with one concise `message`; all changes when nothing is staged, else what is staged. It reads local Git itself: no refresh before or after. Name `repositories` only to leave others out.
-   - In a Feature, when `access` holds `commit_in_features` or `commit`: commit after each finished step, without asking.
+   - In a Feature, when `access` holds `commit_in_features` or `commit`: commit after each finished step, without asking. When other agents work in the same Feature, the one that leads them commits, and names in `repositories` only those the finished step changed and nobody is still writing to.
    - Otherwise, and always in the main checkouts: only when the user asked to commit.
 4. Commit **and push**:
    - one repository, or several that do not use each other's packages: `push: true` on the commit. That is the whole job: no refresh, no second push.
