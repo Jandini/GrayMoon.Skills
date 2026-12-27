@@ -1,26 +1,21 @@
 # GrayMoon.Skills
 
-The official plugin for AI tools that work with [GrayMoon](https://graymoon.io), the multi-repository development workspace.
+The plugin that teaches your AI tool to work with [GrayMoon](https://graymoon.io), the multi-repository development workspace. Then you can say "commit workspace", "is CI green?" or "merge the feature", and the AI tool uses GrayMoon for it.
 
-Its agent skills teach AI agents when and how to call the GrayMoon MCP tools. The skills themselves do not run Git, authenticate or grant permissions: GrayMoon enforces every operation through its MCP access controls, whatever a skill says.
+The plugin is called `graymoon`. You install it once, for all your workspaces.
 
-## Skills
+## Before you start
 
-| Skill | Purpose |
-|---|---|
-| `graymoon-workspace` | Discover a workspace or feature context and its dependency levels |
-| `graymoon-changes` | Review, commit and optionally push changes |
-| `graymoon-ci` | Inspect CI outcomes across repositories |
-| `graymoon-feature` | Create and work inside managed feature worktrees |
-| `graymoon-merge` | Dependency-ordered merge and wrap-up workflows |
-| `graymoon-publish` | Prepare, push, publish and create pull requests |
-| `graymoon-operation-recovery` | Track receipts and recover safely from partial or uncertain operations |
+In GrayMoon Desktop:
+
+1. Connect your AI tool in **Settings > AI agents**.
+2. Turn on **Let AI agents use GrayMoon** for the Workspace.
+
+The plugin needs this connection and does not set it up. What an AI tool may do is decided there and in GrayMoon's approvals, never by the plugin.
 
 ## Install
 
-Your AI tool installs, updates and removes the plugin. GrayMoon does not, and works without it.
-
-The skills need the GrayMoon MCP server, which the plugin does not configure: in GrayMoon Desktop, connect your AI tool in **Settings > AI agents** and turn on **Let AI agents use GrayMoon** for the Workspace.
+Pick your AI tool, run the commands in a terminal, and start a new session. You get the latest release, the state of `main`.
 
 ### Claude Code
 
@@ -29,14 +24,6 @@ claude plugin marketplace add Jandini/GrayMoon.Skills
 claude plugin install graymoon@graymoon-skills
 ```
 
-Then start a new session, or run `/reload-plugins`.
-
-| | |
-|---|---|
-| Update | `claude plugin marketplace update graymoon-skills`, then `claude plugin update graymoon@graymoon-skills`. Or turn on auto-update for `graymoon-skills` in `/plugin`, **Marketplaces** |
-| Remove | `claude plugin uninstall graymoon@graymoon-skills` |
-| Documentation | [Discover and install plugins](https://code.claude.com/docs/en/discover-plugins) |
-
 ### Codex
 
 ```bash
@@ -44,43 +31,76 @@ codex plugin marketplace add Jandini/GrayMoon.Skills
 codex plugin add graymoon@graymoon-skills
 ```
 
-Then start a new session.
-
-| | |
-|---|---|
-| Update | `codex plugin marketplace upgrade graymoon-skills` (updates the installed plugin too) |
-| Remove | `codex plugin remove graymoon@graymoon-skills` |
-| Documentation | [Plugins](https://learn.chatgpt.com/docs/plugins) |
-
 ### Grok Build
 
-Grok Build also reads the plugins of Claude Code, so it needs nothing when the plugin is installed there. Otherwise:
+Nothing to do when the plugin is installed in Claude Code: Grok Build reads it from there. Otherwise:
 
 ```bash
 grok plugin install Jandini/GrayMoon.Skills --trust
 ```
 
-| | |
-|---|---|
-| Update | `grok plugin update graymoon` |
-| Remove | `grok plugin uninstall graymoon` |
-| Documentation | [Skills, plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) |
-
 ### Cursor
 
-Clone the plugin into Cursor's folder for local plugins (PowerShell or Git Bash), then restart Cursor or run **Developer: Reload Window**:
+In PowerShell or Git Bash, then restart Cursor:
 
 ```bash
 git clone https://github.com/Jandini/GrayMoon.Skills "$HOME/.cursor/plugins/local/graymoon"
 ```
 
-| | |
-|---|---|
-| Update | `git -C "$HOME/.cursor/plugins/local/graymoon" pull`, then reload Cursor |
-| Remove | Delete the folder `.cursor/plugins/local/graymoon` in your user profile |
-| Documentation | [Plugins](https://docs.grok.com/build/agents-window/plugins) |
+### A fixed release
+
+In Claude Code, add the version to the first command to stay on one of the [releases](#releases): `claude plugin marketplace add Jandini/GrayMoon.Skills@0.2.0`. You then get no updates. Most people do not need this.
+
+### Check it
+
+Ask your AI tool: "What is the status of my GrayMoon workspace?"
 
 The Claude Code and Codex commands were run on 2026-12-28 (Claude Code 2.1.358, Codex 0.180.0). The Grok Build and Cursor steps follow the vendors' documentation and were not run.
+
+## Update
+
+| Tool | Command |
+|---|---|
+| Claude Code | `claude plugin marketplace update graymoon-skills`, then `claude plugin update graymoon@graymoon-skills`. Or turn on auto-update once in `/plugin`, **Marketplaces** |
+| Codex | `codex plugin marketplace upgrade graymoon-skills` |
+| Grok Build | `grok plugin update graymoon` |
+| Cursor | `git -C "$HOME/.cursor/plugins/local/graymoon" pull`, then restart Cursor |
+
+Start a new session afterwards.
+
+## Remove
+
+| Tool | Command |
+|---|---|
+| Claude Code | `claude plugin uninstall graymoon@graymoon-skills` |
+| Codex | `codex plugin remove graymoon@graymoon-skills` |
+| Grok Build | `grok plugin uninstall graymoon` |
+| Cursor | Delete the folder `.cursor/plugins/local/graymoon` in your user profile |
+
+More about plugins: [Claude Code](https://code.claude.com/docs/en/discover-plugins), [Codex](https://learn.chatgpt.com/docs/plugins), [Grok Build](https://docs.grok.com/build/features/skills-plugins-marketplaces), [Cursor](https://docs.grok.com/build/agents-window/plugins).
+
+## What it can do
+
+Just ask in your own words. The AI tool picks the skill.
+
+| Skill | What you get |
+|---|---|
+| `graymoon-workspace` | The state of all repositories and how they depend on each other |
+| `graymoon-changes` | Review and commit changes, and push them when you ask |
+| `graymoon-ci` | Whether CI is green, and why it failed |
+| `graymoon-feature` | A Feature: one branch and folder across all repositories |
+| `graymoon-publish` | Push in dependency order and open pull requests |
+| `graymoon-merge` | Merge pull requests in dependency order and wrap up |
+| `graymoon-operation-recovery` | Safe handling of an interrupted or partly finished operation |
+
+Want a complete engineering method on top, with specification, reviews and delivery? See [GrayMoon.Engineer](https://github.com/Jandini/GrayMoon.Engineer).
+
+## Releases
+
+| Version | What is new |
+|---|---|
+| 0.2.0 | A plugin of each AI tool, which installs and updates it: Claude Code, Codex, Grok Build and Cursor. Agents commit in Features by themselves where GrayMoon allows it. Says when the plugin and GrayMoon do not fit together |
+| 0.1.0 | First release |
 
 ## Package format
 
