@@ -12,8 +12,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Validate the package
+      - name: Validate the plugin
         run: dotnet run scripts/validate.cs
+      # main is what the AI tools install from, and they see an update only by its version.
+      - name: A changed plugin has a higher version
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: |
+          if git diff --quiet origin/main HEAD -- skills plugin.json .claude-plugin; then
+            echo "The plugin is unchanged."
+            exit 0
+          fi
+          published=$(git show origin/main:plugin.json | jq -r .version)
+          version=$(jq -r .version plugin.json)
+          echo "main: $published, this change: $version"
+          if [ "$version" = "$published" ] || [ "$(printf '%s\n' "$published" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+            echo "::error::The plugin changed. Raise the version in plugin.json and .claude-plugin/plugin.json above $published."
+            exit 1
+          fi

@@ -4,5 +4,10 @@
   "version": "0.2.0",
   "description": "Agent skills for safe, dependency-aware multi-repository development with GrayMoon MCP.",
   "homepage": "https://graymoon.io",
-  "repository": "https://github.com/Jandini/GrayMoon.Skills"
+  "repository": "https://github.com/Jandini/GrayMoon.Skills",
+  "extensions": {
+    "io.graymoon": {
+      "mcpContract": 1
+    }
+  }
 }

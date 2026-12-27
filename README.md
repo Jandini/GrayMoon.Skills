@@ -1,8 +1,8 @@
 # GrayMoon.Skills
 
-Official Agent Skills and plugin package for [GrayMoon](https://graymoon.io), the multi-repository development workspace.
+The official plugin for AI tools that work with [GrayMoon](https://graymoon.io), the multi-repository development workspace.
 
-This repository is the canonical source of GrayMoon's agent skills. They teach AI agents when and how to call the GrayMoon MCP tools. The skills themselves do not run Git, authenticate or grant permissions: GrayMoon enforces every operation through its MCP access controls, whatever a skill says.
+Its agent skills teach AI agents when and how to call the GrayMoon MCP tools. The skills themselves do not run Git, authenticate or grant permissions: GrayMoon enforces every operation through its MCP access controls, whatever a skill says.
 
 ## Skills
 
@@ -16,27 +16,71 @@ This repository is the canonical source of GrayMoon's agent skills. They teach A
 | `graymoon-publish` | Prepare, push, publish and create pull requests |
 | `graymoon-operation-recovery` | Track receipts and recover safely from partial or uncertain operations |
 
-## Installation
+## Install
 
-### With GrayMoon Desktop (recommended)
+Your AI tool installs, updates and removes the plugin. GrayMoon does not, and works without it.
 
-GrayMoon Desktop ships a pinned, verified copy of this package and installs the skills for you, at user level, so every Workspace and Feature on the computer has them: **Settings > AI agents > GrayMoon skills**. It needs no Git, Node.js, Python or package manager, verifies every file against `graymoon-package.json` before it installs, and updates the skills when GrayMoon Desktop itself updates.
+The skills need the GrayMoon MCP server, which the plugin does not configure: in GrayMoon Desktop, connect your AI tool in **Settings > AI agents** and turn on **Let AI agents use GrayMoon** for the Workspace.
 
-| Folder | Read by |
-|---|---|
-| `~/.claude/skills` | Claude Code |
-| `~/.agents/skills` | Codex, Cursor, GitHub Copilot (VS Code and CLI), Gemini CLI |
-
-### Manually
-
-Copy the folders under `skills/` into one of the folders above. Or install the plugin with your client's own plugin manager; for example in Claude Code:
+### Claude Code
 
 ```bash
 claude plugin marketplace add Jandini/GrayMoon.Skills
 claude plugin install graymoon@graymoon-skills
 ```
 
-A plugin's skills are namespaced (`graymoon:graymoon-workspace`), so a client can list them twice next to the skills older GrayMoon releases put in Workspace repositories (`.claude/skills`, `.agents/skills`). GrayMoon Desktop installs plain user-level skills for that reason: a personal skill overrides a project skill of the same name.
+Then start a new session, or run `/reload-plugins`.
+
+| | |
+|---|---|
+| Update | `claude plugin marketplace update graymoon-skills`, then `claude plugin update graymoon@graymoon-skills`. Or turn on auto-update for `graymoon-skills` in `/plugin`, **Marketplaces** |
+| Remove | `claude plugin uninstall graymoon@graymoon-skills` |
+| Documentation | [Discover and install plugins](https://code.claude.com/docs/en/discover-plugins) |
+
+### Codex
+
+```bash
+codex plugin marketplace add Jandini/GrayMoon.Skills
+codex plugin add graymoon@graymoon-skills
+```
+
+Then start a new session.
+
+| | |
+|---|---|
+| Update | `codex plugin marketplace upgrade graymoon-skills` (updates the installed plugin too) |
+| Remove | `codex plugin remove graymoon@graymoon-skills` |
+| Documentation | [Plugins](https://learn.chatgpt.com/docs/plugins) |
+
+### Grok Build
+
+Grok Build also reads the plugins of Claude Code, so it needs nothing when the plugin is installed there. Otherwise:
+
+```bash
+grok plugin install Jandini/GrayMoon.Skills --trust
+```
+
+| | |
+|---|---|
+| Update | `grok plugin update graymoon` |
+| Remove | `grok plugin uninstall graymoon` |
+| Documentation | [Skills, plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) |
+
+### Cursor
+
+Clone the plugin into Cursor's folder for local plugins (PowerShell or Git Bash), then restart Cursor or run **Developer: Reload Window**:
+
+```bash
+git clone https://github.com/Jandini/GrayMoon.Skills "$HOME/.cursor/plugins/local/graymoon"
+```
+
+| | |
+|---|---|
+| Update | `git -C "$HOME/.cursor/plugins/local/graymoon" pull`, then reload Cursor |
+| Remove | Delete the folder `.cursor/plugins/local/graymoon` in your user profile |
+| Documentation | [Plugins](https://docs.grok.com/build/agents-window/plugins) |
+
+The Claude Code and Codex commands were run on 2026-12-28 (Claude Code 2.1.358, Codex 0.180.0). The Grok Build and Cursor steps follow the vendors' documentation and were not run.
 
 ## Package format
 
@@ -45,32 +89,21 @@ A plugin's skills are namespaced (`graymoon:graymoon-workspace`), so a client ca
 | `plugin.json` | [Agent Plugins](https://agent-plugins.org) 1.0 manifest (read by Codex, Cursor, VS Code and GitHub Copilot) |
 | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Claude Code plugin and marketplace |
 | `skills/<name>/SKILL.md` | [Agent Skills](https://agentskills.io/specification), one folder per skill |
-| `graymoon-package.json` | GrayMoon's package manifest: `version`, `mcpContract` and the SHA-256 of every distributed file |
 
-There is no MCP configuration, hook or executable in the package. GrayMoon Desktop installs only `skills/**/*.md` and refuses a package with any other content under `skills/`.
-
-All files are LF only (`.gitattributes`), because the hashes are of the exact bytes.
+There is no MCP configuration, hook or executable in the plugin. All files are LF only (`.gitattributes`).
 
 ## Versions and compatibility
 
-- `version` is the package's own SemVer, the same in `plugin.json`, `.claude-plugin/plugin.json`, the marketplace entry and `graymoon-package.json`.
-- `mcpContract` names the GrayMoon MCP tool contract the skills are written for. GrayMoon installs only a package with its own contract number. Raise it when a skill starts to depend on a tool, parameter or result that an older GrayMoon does not have; a text-only change keeps it.
-- GrayMoon pins one commit of this repository (`src/GrayMoon.App/Resources/AgentPlugin/source.json` in GrayMoon) and never downloads a newer package on its own.
-
-## Connect GrayMoon MCP separately
-
-The skills need the GrayMoon MCP server: turn on **Let AI agents use GrayMoon** for the Workspace in GrayMoon and create a token for the client in Settings. A standalone install of this package does **not** configure credentials or reach the local server. GrayMoon Desktop serves MCP on the loopback interface only.
+- The plugin has its own SemVer `version`, the same in `plugin.json` and `.claude-plugin/plugin.json`. It does not follow the version of GrayMoon. The AI tools install from `main`, and a tag marks each released version.
+- `extensions.io.graymoon.mcpContract` in `plugin.json` is the GrayMoon MCP tool contract the skills are written for. GrayMoon reports its own as `mcpContract` in `gm_workspace_status`. When they differ, the `graymoon-workspace` skill makes the agent tell you which side to update. Nothing is blocked.
 
 ## Development
 
-```powershell
-dotnet run scripts/validate.cs             # check manifests, skills and graymoon-package.json
-dotnet run scripts/validate.cs -- --write  # after editing a file: rewrite the hashes, then check
+```bash
+dotnet run scripts/validate.cs
 ```
 
-`validate.cs` is a .NET 10 file-based app; the `Validate` workflow runs it on every push. It checks the manifests against the Agent Plugins and Agent Skills rules and the hashes of every file. It does not test a client installation or a running GrayMoon.
-
-To ship a change in GrayMoon: commit here, then run `dev/Sync-AgentPlugin.ps1 -Ref <commit or tag>` in the GrayMoon repository, which copies the package from that commit and records it.
+`validate.cs` is a .NET 10 file-based app. It checks the manifests, the skills, and that every tool and argument a skill names is in the MCP contract (`scripts/mcp-contract.json`, a copy of `src/GrayMoon.App.Tests/TestAssets/mcp-contract.json` in GrayMoon). The `Validate` workflow runs it on every push, and in a pull request to `main` it also requires a higher version when the plugin changed. It does not test an installation or a running GrayMoon.
 
 ## Security
 

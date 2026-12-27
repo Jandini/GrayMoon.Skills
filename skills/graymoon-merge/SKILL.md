@@ -1,8 +1,6 @@
 ---
 name: graymoon-merge
 description: Merge or wrap up the pull requests of a GrayMoon Workspace or Feature under one person's approval. Use when the user wants a pull request merged, says "merge workspace PRs", "merge the feature", "merge level 2", "wrap the workspace (up)" or "wrap the feature", or wants everything back on the default branch.
-metadata:
-  graymoon-bundle: "18"
 ---
 # Merge and wrap up
 
