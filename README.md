@@ -49,7 +49,7 @@ git clone https://github.com/Jandini/GrayMoon.Skills "$HOME/.cursor/plugins/loca
 
 ### A fixed release
 
-In Claude Code, add the version to the first command to stay on one of the [releases](#releases): `claude plugin marketplace add Jandini/GrayMoon.Skills@0.2.0`. You then get no updates. Most people do not need this.
+In Claude Code, add the version to the first command to stay on one of the [releases](#releases): `claude plugin marketplace add Jandini/GrayMoon.Skills@0.2.1`. You then get no updates. Most people do not need this.
 
 ### Check it
 
@@ -99,6 +99,7 @@ Want a complete engineering method on top, with specification, reviews and deliv
 
 | Version | What is new |
 |---|---|
+| 0.2.1 | Says that GrayMoon pulls the main checkouts after a complete merge of a Feature, and what to do when one cannot be pulled |
 | 0.2.0 | A plugin of each AI tool, which installs and updates it: Claude Code, Codex, Grok Build and Cursor. Agents commit in Features by themselves where GrayMoon allows it. Says when the plugin and GrayMoon do not fit together |
 | 0.1.0 | First release |
 
