@@ -15,13 +15,16 @@ string[] manifests = [".claude-plugin/marketplace.json", ".claude-plugin/plugin.
 string[] portableKeys = ["$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords", "extensions"];
 
 // Result fields and values a skill quotes; everything else in backticks that looks like an argument must be one.
-string[] notArguments = ["access", "commit", "coverage", "elevatable", "mcpContract", "nextAction", "none", "passed", "readOnly", "state", "unknown", "workspaceRepository"];
+string[] notArguments = ["absentRepositories", "acceptedAt", "access", "commit", "coverage", "detail", "elevatable", "mcpContract", "nextAction", "none", "passed", "readOnly", "reason", "repair", "state", "unfinishedRepositories", "unknown", "workspaceRepository"];
 
 // What users say must reach the skill (its description), and the rules agents broke before must stay in it.
 (string Skill, string Text)[] phrases =
 [
     ("graymoon-workspace", "\"workspace\", \"feature\" and \"workspace feature\""),
     ("graymoon-feature", "\"feature\""),
+    ("graymoon-feature", "Never change, build or read it in the main checkouts instead."),
+    ("graymoon-operation-recovery", "A retry after a result needs a new key"),
+    ("graymoon-operation-recovery", "The same failure twice: ask the user."),
     ("graymoon-changes", "\"commit workspace\""),
     ("graymoon-changes", "never loop over them with git status"),
     ("graymoon-changes", "no refresh, no second push"),

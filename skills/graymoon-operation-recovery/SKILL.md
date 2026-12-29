@@ -1,15 +1,18 @@
 ---
 name: graymoon-operation-recovery
-description: Follow GrayMoon operations and handle an interrupted call, a partial or unknown result, a hold or an abort without unsafe retries. Use when a GrayMoon call returned an operationId or said ask_user.
+description: Follow GrayMoon operations and handle an interrupted call, a partial or unknown result, a hold or an abort without unsafe retries. Use when a GrayMoon call returned an operationId or a nextAction such as retry_same_call or ask_user.
 ---
 # Operations and recovery
 
-Every change returns a receipt with an `operationId`, an outcome and a `nextAction`. Only a commit that fully succeeded answers with one line (`Committed. ...`): it is finished, and there is nothing to follow.
+A change returns a receipt: `operationId`, outcome, `nextAction`. A one-line `Committed. ...` is finished.
 
-- Still running: `gm_operation` with the `operationId` and `waitMs` waits for it. The operation continues when your request is dropped; ask for its status, do not start it again. `gm_operation` without an id lists yours.
-- `Partial`: `targets: problems` lists what failed or was left. Repeat only those. What was pushed stays pushed: after a partial Update and Push never run the same call again; push what is left with `gm_publish` and `mode: push`, or ask the user.
-- `Unknown` after a push, merge or pull request: the remote may have changed. Read state again (`gm_workspace_refresh`, `gm_workspace_status`) before deciding; never blindly repeat it.
-- Pass the same `idempotencyKey` when you must retry the same call.
-- `cancel: true` asks an operation to stop; wait for its final state. Only when the user wants it stopped.
-- `gm_authorization` that answers `awaiting_approval` is no reason to stop: tell the user once that it is on the Agents page in GrayMoon, and go on with everything that needs no push.
-- `ask_user`, a hold, or an operation a person aborted: stop and tell the user. Do not continue with another tool or with git.
+- Running: `gm_operation` with `operationId` and `waitMs`. It goes on when your request is dropped; do not start it again. Without an id it lists yours.
+- `idempotencyKey` names one attempt. Lost answer: the same key returns the first receipt. A retry after a result needs a new key, or you get the old receipt again.
+- `wait` on a refusal: something else runs. Wait, then the same arguments with a new key.
+- `retry_same_call`: the same arguments with a new key, once. The same failure twice: ask the user.
+- `add_repositories`, `repair`, `create_with_different_name`: see the graymoon-feature skill. `push_parent_branch`: ask the user to have it pushed.
+- `Partial`: `targets: problems` lists what failed; a target's `detail` can have its own `reason` and `nextAction`. Repeat only those. After a partial Update and Push never run the same call again: `gm_publish` with `mode: push`, or ask the user.
+- `Unknown` after a push, merge or pull request: the remote may have changed. Read state again (`gm_workspace_refresh`, `gm_workspace_status`); never blindly repeat it.
+- `cancel: true` only when the user wants it stopped, also for a long repair. Wait for its final state.
+- `gm_authorization` that answers `awaiting_approval`: tell the user once that it is on the Agents page in GrayMoon, and go on with what needs no push.
+- `ask_user`, a hold, or an operation a person aborted: stop and tell the user. Do not go on with another tool or git.
