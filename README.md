@@ -49,7 +49,7 @@ git clone https://github.com/Jandini/GrayMoon.Skills "$HOME/.cursor/plugins/loca
 
 ### A fixed release
 
-In Claude Code, add the version to the first command to stay on one of the [releases](#releases): `claude plugin marketplace add Jandini/GrayMoon.Skills@0.3.1`. You then get no updates. Most people do not need this.
+In Claude Code, add the version to the first command to stay on one of the [releases](#releases): `claude plugin marketplace add Jandini/GrayMoon.Skills@0.3.2`. You then get no updates. Most people do not need this.
 
 ### Check it
 
@@ -99,6 +99,7 @@ Want a complete engineering method on top, with specification, reviews and deliv
 
 | Version | What is new |
 |---|---|
+| 0.3.2 | Agents do other work first, then wait in one open call for your decision, CI or running work, and go on by themselves. Corrects how a call is repeated while an approval is pending |
 | 0.3.1 | No change to the skills. Removes a reference to a missing release skill from the instructions of this repository |
 | 0.3.0 | For MCP contract 2. Agents create a Feature with only the repositories the work needs, add others when they need them, and repair a Feature. Says when a retry needs a new key and when to stop and ask |
 | 0.2.1 | Says that GrayMoon pulls the main checkouts after a complete merge of a Feature, and what to do when one cannot be pulled |
