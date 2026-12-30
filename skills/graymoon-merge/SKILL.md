@@ -4,14 +4,14 @@ description: Merge or wrap up the pull requests of a GrayMoon Workspace or Featu
 ---
 # Merge and wrap up
 
-GrayMoon merges one dependency level per wave, lowest first: Update and Push, green CI, merge, Return To Default. Basic Workspaces: one wave, no Update and Push.
+One dependency level per wave, lowest first: Update and Push, green CI, merge, Return To Default. Basic Workspaces: one wave, no Update and Push.
 
 - **"Wrap the workspace (up)" / "wrap the feature":** `gm_merge` with `wrap` true, for every repository, never only the Workspace repository. It opens missing pull requests and merges all. Pass nothing else. When refused, stop and ask; never wrap part of it with single merges.
 - **"Merge workspace PRs" / "merge the feature":** `gm_merge`; **one level:** `maxWaves` 1. `returnToDefault` false only to keep branches.
 - **A fully merged Feature** is removed under the same approval if nothing can be lost. Say so when you ask; then work in the main checkouts.
-- **The main checkouts** that are behind are pulled once all of a Feature is merged, before it is removed: on the branch they are on, never pushed. Say so when you ask. An incomplete merge does not do this. One that cannot be pulled (conflict, local changes, failed fetch) makes the run Partial; the Feature is still removed. Tell the user the repository and the reason; do not merge again or resolve the conflict unasked.
-- **One named pull request:** `gm_merge` with `repositoryId`; if awaiting, call again with the `approvalId`. `OutOfDependencyOrder`: ask the user.
-- `method` only when the user named one. Show the plan; the user authorizes once in GrayMoon. Follow with `gm_operation`. `ChangedSinceReview`: call again.
+- **The main checkouts** that are behind are pulled once all of a Feature is merged, before it is removed: on the branch they are on, never pushed. Say so when you ask. One that cannot be pulled makes the run Partial; the Feature is still removed. Tell the user which and why; do not merge again or resolve the conflict unasked.
+- **One named pull request:** `gm_merge` with `repositoryId`; tell the user to approve, do other work, call again with the `approvalId`: it waits and merges. `OutOfDependencyOrder`: ask the user.
+- `method` only when the user named one. Show the plan; the user authorizes once in GrayMoon. Do other work, then `gm_operation` with the largest `waitMs`. `ChangedSinceReview`: call again.
 - Refused: do its `nextAction`. A stop: tell the user. Red CI: `gm_ci` says why.
 
 Never do these steps yourself, with gh or on the website; never ask again after a rejection.
